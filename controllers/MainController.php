@@ -2,7 +2,8 @@
 
     namespace controllers;
 
-    use Environment;
+    use Twig\Environment;
+
 
     class MainController
     {
