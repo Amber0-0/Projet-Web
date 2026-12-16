@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/vendor/autoload.php';
+
 var_dump(\helpers\UUID::v7());
 use Twig\Environment;
 use Twig\Extension\DebugExtension;
@@ -14,4 +15,6 @@ echo $twig->render('home.twig', [
     'username' => 'Enzo',
     'title' => 'Index',
 ]);
+
+echo \helpers\UUID::v7();
 ?>
