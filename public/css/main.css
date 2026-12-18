@@ -1,49 +1,292 @@
+:root {
+    --bg: #0f1117;
+    --surface: #171a23;
+    --surface-2: #1d212c;
+    --border: #262b38;
+    --text: #e6e8ee;
+    --muted: #9aa3b5;
+    --gold: #e0b252;
+    --blue: #5b8cff;
+    --red: #ff6b6b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    background: #f4f4f4;
-    color: #222;
+    font-family: "Lilita One", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at top, #1a1f2e 0%, var(--bg) 60%) fixed;
+    min-height: 100vh;
 }
 
 main {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 32px 20px 60px;
 }
 
 h1 {
     text-align: center;
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    margin: 20px 0 30px;
+    color: var(--gold);
+    text-shadow: 0 2px 12px rgba(224, 178, 82, 0.25);
 }
 
+/* ---------- Tableau ---------- */
 table.cards {
     width: 100%;
+    display: block;            /* permet le défilement horizontal sur petit écran */
+    overflow-x: auto;
     border-collapse: collapse;
-    background: #fff;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 table.cards th,
 table.cards td {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
+    padding: 14px 12px;
     text-align: left;
     vertical-align: middle;
+    border-bottom: 1px solid var(--border);
 }
 
 table.cards th {
-    background: #333;
-    color: #fff;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
 }
 
-table.cards tr:nth-child(even) {
-    background: #f9f9f9;
+table.cards tbody tr {
+    transition: background 0.2s;
 }
 
-table.cards tr:hover {
-    background: #eef3ff;
+table.cards tbody tr:hover {
+    background: rgba(91, 140, 255, 0.07);
+}
+
+table.cards tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------- Colonnes ---------- */
+table.cards td:nth-child(2) {          /* Nom */
+    font-weight: 700;
+    color: var(--gold);
+}
+
+table.cards td:nth-child(3) {          /* Coût */
+    font-family: Consolas, "Courier New", monospace;
+    white-space: nowrap;
+}
+
+table.cards td:nth-child(5) {          /* Texte */
+    max-width: 320px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+table.cards td:nth-child(7) {          /* Force/Endurance */
+    text-align: center;
+    font-weight: 700;
+}
+
+/* ---------- Images ---------- */
+table.cards img {
+    display: block;
+    width: 80px;
+    min-height: 112px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.7rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+table.cards img:hover {
+    transform: scale(1.6);
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Options (Modifier / Supprimer) ---------- */
+table.cards td:last-child {
+    white-space: nowrap;
 }
 
 table.cards a {
-    margin-right: 8px;
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
     text-decoration: none;
-    color: #1a56db;
+    border: 1px solid transparent;
+    transition: background 0.2s, color 0.2s;
+}
+
+table.cards td:last-child a:first-child {
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
+table.cards td:last-child a:first-child:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
+table.cards td:last-child a:last-child {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+table.cards td:last-child a:last-child:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+/* ---------- Bouton de bascule tableau / grille ---------- */
+.view-toggle-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.view-toggle {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 8px 16px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    color: var(--gold);
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.view-toggle:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+.view-toggle-input:focus-visible + .view-toggle {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* Le texte du bouton change selon l'état */
+.label-table {
+    display: none;
+}
+
+.view-toggle-input:checked + .view-toggle .label-grid {
+    display: none;
+}
+
+.view-toggle-input:checked + .view-toggle .label-table {
+    display: inline;
+}
+
+/* ---------- Mode grille (quand la case est cochée) ---------- */
+#view-toggle:checked ~ table.cards {
+    overflow: visible;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+#view-toggle:checked ~ table.cards thead {
+    display: none;
+}
+
+#view-toggle:checked ~ table.cards tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 24px;
+}
+
+#view-toggle:checked ~ table.cards tr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#view-toggle:checked ~ table.cards tr:hover {
+    transform: translateY(-4px);
+    background: var(--surface);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* On cache toutes les colonnes... */
+#view-toggle:checked ~ table.cards td {
+    display: none;
+    border: none;
+}
+
+/* ...sauf l'image (1re colonne) et le nom (2e colonne) */
+#view-toggle:checked ~ table.cards td:nth-child(1),
+#view-toggle:checked ~ table.cards td:nth-child(2) {
+    display: block;
+    width: 100%;
+    padding: 0;
+}
+
+#view-toggle:checked ~ table.cards td:nth-child(1) img {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 5 / 7;
+}
+
+#view-toggle:checked ~ table.cards td:nth-child(1) img:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+#view-toggle:checked ~ table.cards td:nth-child(2) {
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ---------- Menu ---------- */
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+header nav a {
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+header nav a:hover {
+    background: var(--surface-2);
+    color: var(--gold);
 }
