@@ -2,11 +2,42 @@
 {% block title %}Index{% endblock %}
 {% block maincontent %}
     <h1>Collection de {{ username }}</h1>
-    <pre>
+    <!-- <pre>
         {{ dump(username) }}
-    </pre>
-
-    {% for card in cards %}
-        <p>{{ card.name }} - {{ card.types }}</p>
-    {% endfor %}
+    </pre> -->
+    <table class="cards">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Nom</th>
+                <th>Coût</th>
+                <th>Type</th>
+                <th>Texte</th>
+                <th>Rareté</th>
+                <th>F/E</th>
+                <th>Extension</th>
+                <th>Illustrateur</th>
+                <th>Options</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for card in cards %}
+            <tr>
+                <td><img src="{{ card.urlImg }}" alt="{{ card.name }}" width="80"></td>
+                <td>{{ card.name }}</td>
+                <td>{{ card.cost }}</td>
+                <td>{{ card.types }}</td>
+                <td>{{ card.textbox }}</td>
+                <td>{{ card.rarity }}</td>
+                <td>{% if card.power is not null %}{{ card.power }}/{{ card.toughness }}{% endif %}</td>
+                <td>{{ card.extension }}</td>
+                <td>{{ card.illustrator }}</td>
+                <td>
+                    <a href="edit.php?id={{ card.id }}">Modifier</a>
+                    <a href="delete.php?id={{ card.id }}">Supprimer</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
 {% endblock %}
