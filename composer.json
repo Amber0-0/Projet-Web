@@ -5,7 +5,8 @@
             "controllers\\": ["controllers/"],
             "models\\": ["models/"],
             "exceptions\\": ["exceptions/"],
-            "config\\": ["config/"]
+            "config\\": ["config/"],
+            "services\\": ["services/"]
        }
 
     },

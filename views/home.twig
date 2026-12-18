@@ -1,8 +1,12 @@
 {% extends "base.twig" %}
-{% block title %}{{ title }}{% endblock %}
+{% block title %}Index{% endblock %}
 {% block maincontent %}
-    <h1>Collection de {{ username }}</h1>
-    <pre>
-        {{ dump(username) }}
-    </pre>
+    <h1>Collection de {{ username }}</h1>
+    <pre>
+        {{ dump(username) }}
+    </pre>
+
+    {% for card in cards %}
+        <p>{{ card.name }} - {{ card.types }}</p>
+    {% endfor %}
 {% endblock %}

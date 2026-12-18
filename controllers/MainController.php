@@ -1,20 +1,26 @@
 <?php
 
-    namespace controllers;
+namespace controllers;
 
-    use Twig\Environment;
+use services\CardService;
+use Twig\Environment;
 
+class MainController
+{
+    private Environment $templates;
+    private CardService $cardService;
 
-    class MainController
+    public function __construct(Environment $templates)
     {
-        private Environment $templates;
-
-        public function __construct(Environment $templates)
-        {
-            $this->templates = $templates;
-        }
-        public function index() : void {
-            echo $this->templates->render('home.twig', ['username' => 'your_name']);
-        }
+        $this->templates = $templates;
+        $this->cardService = new CardService();
     }
-?>
+
+    public function index(): void
+    {
+        echo $this->templates->render('home.twig', [
+            'username' => 'Enzo',
+            'cards' => $this->cardService->getAllCards(),
+        ]);
+    }
+}

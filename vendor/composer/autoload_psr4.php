@@ -6,6 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'services\\' => array($baseDir . '/services'),
     'models\\' => array($baseDir . '/models'),
     'helpers\\' => array($baseDir . '/helpers'),
     'exceptions\\' => array($baseDir . '/exceptions'),
