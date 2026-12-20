@@ -1,0 +1,10 @@
+{% extends "base.twig" %}
+{% block title %}Erreur{% endblock %}
+{% block maincontent %}
+    <h1>Oups, une erreur est survenue</h1>
+
+    <div class="error-box">
+        <p>{{ message }}</p>
+        <a href="index.php">Retour à l'accueil</a>
+    </div>
+{% endblock %}

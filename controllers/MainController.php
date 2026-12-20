@@ -34,4 +34,9 @@ class MainController
     {
         echo $this->templates->render('login.twig');
     }
+
+    public function displayError(string $message): void
+    {
+        echo $this->templates->render('error.twig', ['message' => $message]);
+    }
 }

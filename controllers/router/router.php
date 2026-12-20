@@ -12,6 +12,7 @@ use controllers\Router\Route\RouteLogin;
 use controllers\Router\Route\RouteLogs;
 use controllers\Router\Route\RouteDelCard;
 use controllers\Router\Route\RouteEditCard;
+use Exception;
 
 class Router
 {
@@ -51,23 +52,25 @@ class Router
 
     public function routing(array $get, array $post): void
     {
-        // la méthode et les paramètres dépendent de $post
-        if (empty($post)) {
-            $method = 'GET';
-            $params = $get;
-        } else {
-            $method = 'POST';
-            $params = $post;
-        }
+        try {
+        
+            if (empty($post)) {
+                $method = 'GET';
+                $params = $get;
+            } else {
+                $method = 'POST';
+                $params = $post;
+            }
 
-        // vérifier l'actionKey, puis récupérer la route correspondante
-        if (isset($get[$this->action_key]) && isset($this->routeList[$get[$this->action_key]])) {
-            $route = $this->routeList[$get[$this->action_key]];
-        } else {
-            // aucune route trouvée : on retombe sur l'index
-            $route = $this->routeList["index"];
-        }
+            if (isset($get[$this->action_key]) && isset($this->routeList[$get[$this->action_key]])) {
+                $route = $this->routeList[$get[$this->action_key]];
+            } else {
+                $route = $this->routeList["index"];
+            }
 
-        $route->action($params, $method);
+            $route->action($params, $method);
+        } catch (Exception $e) {
+            $this->ctrlList["main"]->displayError($e->getMessage());
+        }
     }
 }

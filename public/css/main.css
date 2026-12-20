@@ -388,3 +388,36 @@ header nav a:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Page d'erreur ---------- */
+.error-box {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 28px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--red);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.error-box p {
+    margin: 0 0 20px;
+    color: var(--text);
+}
+
+.error-box a {
+    display: inline-block;
+    padding: 8px 20px;
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.error-box a:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
