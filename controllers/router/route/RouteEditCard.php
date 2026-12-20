@@ -18,7 +18,7 @@ class RouteEditCard extends Route
     public function get(array $params = []): void
     {
         $id = $this->getParam($params, 'id', false);
-        $this->controller->displayAddCard($id);
+        $this->controller->displayAddCard();
     }
 
     public function post(array $params = []): void

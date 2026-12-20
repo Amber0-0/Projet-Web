@@ -3,6 +3,10 @@
 {% block maincontent %}
     <h1>Ajouter une carte</h1>
 
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
     <form class="form-card" method="post" action="index.php?action=add-card">
         <div class="field">
             <label for="name">Nom</label>

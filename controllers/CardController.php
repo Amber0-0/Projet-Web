@@ -2,20 +2,27 @@
 
 namespace controllers;
 
+use models\Card;
+use PDOException;
+use services\CardService;
 use Twig\Environment;
 
 class CardController
 {
     private Environment $templates;
+    private MainController $mainController;
+    private CardService $cardService;
 
     public function __construct(Environment $templates)
     {
         $this->templates = $templates;
+        $this->mainController = new MainController($templates);
+        $this->cardService = new CardService();
     }
 
-    public function displayAddCard(?string $id = null): void
+    public function displayAddCard(?string $message = null): void
     {
-        echo $this->templates->render('add-card.twig', ['id' => $id]);
+        echo $this->templates->render('add-card.twig', ['message' => $message]);
     }
 
     public function displayAddExtension(): void
@@ -25,7 +32,24 @@ class CardController
 
     public function delCard(string $id): void
     {
-        $main = new MainController($this->templates);
-        $main->index("La carte a bien été supprimée.");
+        // Pour le moment, rien n'est supprimé en base (voir la section 2)
+        $this->mainController->index("La carte a bien été supprimée.");
+    }
+
+    public function addCard(array $data): void
+    {
+        $data['id'] = uniqid();
+        $card = new Card($data);
+
+        try {
+            $created = $this->cardService->createCard($card);
+            $message = $created
+                ? "La carte « {$card->getName()} » a bien été ajoutée."
+                : "La carte n'a pas pu être ajoutée.";
+        } catch (PDOException $e) {
+            $message = "Erreur lors de l'ajout de la carte.";
+        }
+
+        $this->mainController->index($message);
     }
 }

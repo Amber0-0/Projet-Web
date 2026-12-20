@@ -28,4 +28,9 @@ class CardService
     {
         return new Card($this->cardDAO->getByID($id));
     }
+
+    public function createCard(Card $card): bool
+    {
+        return $this->cardDAO->createCard($card) > 0;
+    }
 }

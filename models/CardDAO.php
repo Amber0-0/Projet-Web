@@ -24,4 +24,28 @@ class CardDAO extends BasePDODAO
 
         return $row;
     }
+    public function createCard(Card $card): int
+    {
+        $sql = 'INSERT INTO card
+                    (id, name, cost, types, flavortext, textbox, rarity, power, toughness, extension, illustrator, url_img)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+
+        $stmt = $this->execRequest($sql, [
+            $card->getId(),
+            $card->getName(),
+            $card->getCost(),
+            $card->getTypes(),
+            $card->getFlavortext(),
+            $card->getTextbox(),
+            $card->getRarity(),
+            $card->getPower(),
+            $card->getToughness(),
+            $card->getExtension(),
+            $card->getIllustrator(),
+            $card->getUrlImg(),
+        ]);
+
+        return $stmt->rowCount();
+    }
+    
 }
