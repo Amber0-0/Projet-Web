@@ -52,4 +52,22 @@ class CardController
 
         $this->mainController->index($message);
     }
+
+    public function deleteCardAndIndex(?string $id = null): void
+    {
+        if ($id === null) {
+            $message = "Impossible de supprimer : aucune carte indiquée.";
+        } else {
+            try {
+                $deleted = $this->cardService->deleteCard($id);
+                $message = $deleted
+                    ? "La carte a bien été supprimée."
+                    : "Aucune carte ne correspond à cet identifiant.";
+            } catch (PDOException $e) {
+                $message = "Erreur lors de la suppression de la carte.";
+            }
+        }
+
+        $this->mainController->index($message);
+    }
 }

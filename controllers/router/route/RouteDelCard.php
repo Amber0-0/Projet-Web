@@ -17,8 +17,14 @@ class RouteDelCard extends Route
 
     public function get(array $params = []): void
     {
-        $id = $this->getParam($params, 'id', false);
-        $this->controller->delCard($id);
+        try {
+            $id = $this->getParam($params, 'id', false);
+        } catch (Exception $e) {
+            $this->controller->deleteCardAndIndex();
+            return;
+        }
+
+        $this->controller->deleteCardAndIndex($id);
     }
 
     public function post(array $params = []): void

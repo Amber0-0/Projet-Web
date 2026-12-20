@@ -33,4 +33,9 @@ class CardService
     {
         return $this->cardDAO->createCard($card) > 0;
     }
+
+    public function deleteCard(string $id): bool
+    {
+        return $this->cardDAO->deleteCard($id) > 0;
+    }
 }

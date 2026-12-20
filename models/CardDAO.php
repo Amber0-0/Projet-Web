@@ -48,4 +48,9 @@ class CardDAO extends BasePDODAO
         return $stmt->rowCount();
     }
     
+    public function deleteCard(string $id): int
+    {
+        $stmt = $this->execRequest('DELETE FROM card WHERE id = ?', [$id]);
+        return $stmt->rowCount();
+    }
 }
