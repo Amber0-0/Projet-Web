@@ -2,4 +2,18 @@
 {% block title %}Ajouter une extension{% endblock %}
 {% block maincontent %}
     <h1>Ajouter une extension</h1>
+
+    <form class="form-card form-narrow" method="post" action="index.php?action=add-card-extension">
+        <div class="field">
+            <label for="ext_name">Nom complet</label>
+            <input type="text" id="ext_name" name="name" maxlength="100" required>
+        </div>
+
+        <div class="field">
+            <label for="ext_code">Code</label>
+            <input type="text" id="ext_code" name="code" maxlength="10" required>
+        </div>
+
+        <button type="submit">Enregistrer</button>
+    </form>
 {% endblock %}

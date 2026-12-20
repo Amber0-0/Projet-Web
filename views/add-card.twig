@@ -2,4 +2,68 @@
 {% block title %}Ajouter une carte{% endblock %}
 {% block maincontent %}
     <h1>Ajouter une carte</h1>
+
+    <form class="form-card" method="post" action="index.php?action=add-card">
+        <div class="field">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" maxlength="255" required>
+        </div>
+
+        <div class="field">
+            <label for="cost">Coût de mana</label>
+            <input type="text" id="cost" name="cost" maxlength="50" placeholder="{1}{G}{G}" required>
+        </div>
+
+        <div class="field">
+            <label for="types">Type</label>
+            <input type="text" id="types" name="types" maxlength="255" placeholder="Créature : Elfe" required>
+        </div>
+
+        <div class="field">
+            <label for="rarity">Rareté</label>
+            <select id="rarity" name="rarity" required>
+                <option value="Commune">Commune</option>
+                <option value="Inhabituelle">Inhabituelle</option>
+                <option value="Rare">Rare</option>
+                <option value="Mythique">Mythique</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label for="textbox">Texte de la carte</label>
+            <textarea id="textbox" name="textbox" rows="3"></textarea>
+        </div>
+
+        <div class="field full">
+            <label for="flavortext">Texte d'ambiance</label>
+            <textarea id="flavortext" name="flavortext" rows="2"></textarea>
+        </div>
+
+        <div class="field">
+            <label for="power">Force</label>
+            <input type="number" id="power" name="power" min="0">
+        </div>
+
+        <div class="field">
+            <label for="toughness">Endurance</label>
+            <input type="number" id="toughness" name="toughness" min="0">
+        </div>
+
+        <div class="field">
+            <label for="extension">Extension</label>
+            <input type="text" id="extension" name="extension" maxlength="100" required>
+        </div>
+
+        <div class="field">
+            <label for="illustrator">Illustrateur</label>
+            <input type="text" id="illustrator" name="illustrator" maxlength="255" required>
+        </div>
+
+        <div class="field full">
+            <label for="url_img">Image (URL ou chemin)</label>
+            <input type="text" id="url_img" name="url_img" maxlength="500" required>
+        </div>
+
+        <button type="submit">Enregistrer</button>
+    </form>
 {% endblock %}

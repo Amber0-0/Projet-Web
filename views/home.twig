@@ -2,9 +2,10 @@
 {% block title %}Index{% endblock %}
 {% block maincontent %}
     <h1>Collection de {{ username }}</h1>
-    <!-- <pre>
-        {{ dump(username) }}
-    </pre> -->
+    
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
     <input type="checkbox" id="view-toggle" class="view-toggle-input"> <!-- Création du bouton pour changer l'affichage -->
     <label for="view-toggle" class="view-toggle">
         <span class="label-grid">Affichage en grille</span>

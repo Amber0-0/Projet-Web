@@ -290,3 +290,101 @@ header nav a:hover {
     background: var(--surface-2);
     color: var(--gold);
 }
+
+.message {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    padding: 12px 16px;
+    text-align: center;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+}
+
+/* ---------- Formulaires ---------- */
+.form-card {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.form-card.form-narrow {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+}
+
+.form-card .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-card .field.full {
+    grid-column: 1 / -1;
+}
+
+.form-card label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(224, 178, 82, 0.2);
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.form-card button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 10px 28px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--gold);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.form-card button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 700px) {
+    .form-card {
+        grid-template-columns: 1fr;
+    }
+}
