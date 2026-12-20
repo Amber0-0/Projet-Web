@@ -2,6 +2,7 @@
 
 namespace controllers;
 
+use exceptions\CardNotFoundException;
 use models\Card;
 use PDOException;
 use services\CardService;
@@ -30,10 +31,37 @@ class CardController
         echo $this->templates->render('add-extension.twig');
     }
 
-    public function delCard(string $id): void
+    public function displayEditCard(string $id): void
     {
-        // Pour le moment, rien n'est supprimé en base (voir la section 2)
-        $this->mainController->index("La carte a bien été supprimée.");
+        try {
+            $card = $this->cardService->getCardById($id);
+        } catch (CardNotFoundException $e) {
+            $this->displayAddCard("Aucune carte ne correspond à cet identifiant.");
+            return;
+        }
+
+        echo $this->templates->render('add-card.twig', [
+            'card' => $card,
+            'message' => null,
+        ]);
+    }
+
+    public function deleteCardAndIndex(?string $id = null): void
+    {
+        if ($id === null) {
+            $message = "Impossible de supprimer : aucune carte indiquée.";
+        } else {
+            try {
+                $deleted = $this->cardService->deleteCard($id);
+                $message = $deleted
+                    ? "La carte a bien été supprimée."
+                    : "Aucune carte ne correspond à cet identifiant.";
+            } catch (PDOException $e) {
+                $message = "Erreur lors de la suppression de la carte.";
+            }
+        }
+
+        $this->mainController->index($message);
     }
 
     public function addCard(array $data): void
@@ -53,19 +81,17 @@ class CardController
         $this->mainController->index($message);
     }
 
-    public function deleteCardAndIndex(?string $id = null): void
+    public function editCardAndIndex(array $dataCard): void
     {
-        if ($id === null) {
-            $message = "Impossible de supprimer : aucune carte indiquée.";
-        } else {
-            try {
-                $deleted = $this->cardService->deleteCard($id);
-                $message = $deleted
-                    ? "La carte a bien été supprimée."
-                    : "Aucune carte ne correspond à cet identifiant.";
-            } catch (PDOException $e) {
-                $message = "Erreur lors de la suppression de la carte.";
-            }
+        $card = new Card($dataCard);
+
+        try {
+            $changed = $this->cardService->editCard($card);
+            $message = $changed > 0
+                ? "La carte « {$card->getName()} » a bien été mise à jour."
+                : "Aucune modification n'a été enregistrée.";
+        } catch (PDOException $e) {
+            $message = "Erreur lors de la mise à jour de la carte.";
         }
 
         $this->mainController->index($message);

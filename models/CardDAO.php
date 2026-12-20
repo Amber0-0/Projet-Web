@@ -53,4 +53,30 @@ class CardDAO extends BasePDODAO
         $stmt = $this->execRequest('DELETE FROM card WHERE id = ?', [$id]);
         return $stmt->rowCount();
     }
+
+    public function editCard(Card $card): int
+    {
+        $sql = 'UPDATE card
+                SET name = ?, cost = ?, types = ?, flavortext = ?, textbox = ?,
+                    rarity = ?, power = ?, toughness = ?, extension = ?,
+                    illustrator = ?, url_img = ?
+                WHERE id = ?';
+
+        $stmt = $this->execRequest($sql, [
+            $card->getName(),
+            $card->getCost(),
+            $card->getTypes(),
+            $card->getFlavortext(),
+            $card->getTextbox(),
+            $card->getRarity(),
+            $card->getPower(),
+            $card->getToughness(),
+            $card->getExtension(),
+            $card->getIllustrator(),
+            $card->getUrlImg(),
+            $card->getId(),
+        ]);
+
+        return $stmt->rowCount();
+    }
 }

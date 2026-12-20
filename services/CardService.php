@@ -38,4 +38,9 @@ class CardService
     {
         return $this->cardDAO->deleteCard($id) > 0;
     }
+
+    public function editCard(Card $card): int
+    {
+        return $this->cardDAO->editCard($card);
+    }
 }
