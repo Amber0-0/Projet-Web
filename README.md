@@ -115,6 +115,8 @@ Les tests vérifient la récupération de toutes les cartes, d'une carte par son
 - [ ] Gérer un journal de log
 - [ ] Gérer les données liées à une carte
 - [x] Avoir un design simple et fonctionnel
+- [ ] Afficher correctement la loyauté des "Legendary Planeswalker - Elspeth"
+- [x] Avoir un affichage en grille (pour mieux voir les differentes cartes)
 
 ## Auteur
 
