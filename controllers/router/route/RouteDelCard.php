@@ -4,6 +4,7 @@ namespace controllers\Router\Route;
 
 use controllers\CardController;
 use controllers\Router\Route;
+use Exception;
 
 class RouteDelCard extends Route
 {
