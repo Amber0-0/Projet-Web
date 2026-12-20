@@ -119,16 +119,12 @@ Les tests vérifient la récupération de toutes les cartes, d'une carte par son
 ## Auteur
 
 @Amber0-0 – étudiant à l'ESEO.
-
-    [Github](https://github.com/Amber0-0)
-
-    [LinkedIn](https://www.linkedin.com/in/enzo-silva-ba24341a5/)
+- [Github](https://github.com/Amber0-0)
+- [LinkedIn](https://www.linkedin.com/in/enzo-silva-ba24341a5/)
 
 @L0mens - Enseignant à l'IUT d'informatique de Dijon et à ESEO Dijon
-
-    [Github](https://github.com/l0mens)
-
-    [LinkedIn](https://www.linkedin.com/in/lomens/)
+- [Github](https://github.com/l0mens)
+- [LinkedIn](https://www.linkedin.com/in/lomens/)
 
 
 
