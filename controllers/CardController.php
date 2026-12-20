@@ -17,4 +17,9 @@ class CardController
     {
         echo $this->templates->render('add-card.twig');
     }
+
+    public function displayAddExtension(): void
+    {
+        echo $this->templates->render('add-extension.twig');
+    }
 }

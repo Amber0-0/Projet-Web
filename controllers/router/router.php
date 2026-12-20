@@ -7,6 +7,9 @@ use controllers\MainController;
 use controllers\Router\Route\RouteAddCard;
 use controllers\Router\Route\RouteIndex;
 use Twig\Environment;
+use controllers\Router\Route\RouteAddExtension;
+use controllers\Router\Route\RouteLogin;
+use controllers\Router\Route\RouteLogs;
 
 class Router
 {
@@ -34,8 +37,11 @@ class Router
     private function createRouteList(): void
     {
         $this->routeList = [
-            "index"    => new RouteIndex("", $this->ctrlList["main"]),
+            "index" => new RouteIndex("", $this->ctrlList["main"]),
             "add-card" => new RouteAddCard("add-card", $this->ctrlList["card"]),
+             "add-card-extension" => new RouteAddExtension("add-card-extension", $this->ctrlList["card"]),
+            "logs" => new RouteLogs("logs", $this->ctrlList["main"]),
+            "login" => new RouteLogin("login", $this->ctrlList["main"]),
         ];
     }
 
